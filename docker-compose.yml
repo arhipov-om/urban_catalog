@@ -17,5 +17,39 @@ services:
       timeout: 3s
       retries: 3
 
+  app:
+    container_name: urban_catalog
+    image: urban_catalog
+    build:
+      context: .
+    command: [ "uv", "run", "main.py" ]
+    ports:
+      - "8000:8000"
+    env_file:
+      - ".env"
+    depends_on:
+      - migrations
+      - pg
+
+  seed:
+    container_name: seed
+    image: urban_catalog
+    command: [ "uv", "run", "seed.py" ]
+    env_file:
+      - ".env"
+    depends_on:
+      - migrations
+      - pg
+
+  migrations:
+    container_name: migrations
+    image: urban_catalog
+    restart: on-failure
+    env_file:
+      - ".env"
+    depends_on:
+      pg:
+        condition: service_healthy
+    command: [ "uv", "run", "alembic", "upgrade", "head" ]
 volumes:
   pgdata:

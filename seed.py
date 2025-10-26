@@ -1,4 +1,5 @@
 import asyncio
+import random
 
 from environs import env
 from faker import Faker
@@ -34,7 +35,7 @@ async def seed_organisations(service: OrganisationService, count: int = 50):
                 },
             },
             "activities": [
-                {"value": faker.bs(), "parent_value": "productize dynamic action-items"}
+                {"value": faker.bs(), "parent_value": random.choice([faker.bs(), None])}
                 for _ in range(2)
             ],
         }

@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 
 from urban_catalog.application.services.activity import ActivityError, ActivityService
-from urban_catalog.presentation.api.depends import (
+from urban_catalog.presentation.api.db_depends import (
     get_activity_service,
 )
 from urban_catalog.presentation.api.schemas.activity import ActivityCreate

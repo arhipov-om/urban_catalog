@@ -13,11 +13,15 @@ class ActivityService:
     async def create_activity(
         self, value: str, parent_value: str | None = None
     ) -> Activity:
+        if parent_value == value:
+            raise ActivityError("Activity cannot have the same value as its parent")
         parent = None
         if parent_value:
             parent = await self.repository.get_by_value(parent_value)
             if not parent:
-                raise ActivityError("Parent activity not found")
+                parent = Activity.create(value=parent_value)
+                await self.repository.create(parent)
+
 
         if parent and parent.get_depth() >= Activity.MAX_DEPTH:
             raise ActivityError(
@@ -32,6 +36,5 @@ class ActivityService:
             parent.add_child(new_activity)
 
         await self.repository.create(new_activity)
-        await self.repository.commit()
 
         return new_activity

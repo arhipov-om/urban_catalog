@@ -6,7 +6,7 @@ from urban_catalog.application.services.organisation import OrganisationService
 from urban_catalog.infrastructure.database.sql.repositories.organisation import (
     SQLOrganisationRepository,
 )
-from urban_catalog.presentation.api.depends import (
+from urban_catalog.presentation.api.db_depends import (
     get_organisation_service,
     get_session_stub,
 )

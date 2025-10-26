@@ -43,4 +43,9 @@ async def get_session(
     sessionmaker: async_sessionmaker,
 ) -> AsyncIterable[AsyncSession]:
     async with sessionmaker() as session:
-        yield session
+        try:
+            yield session
+            await session.commit()
+        except:
+            await session.rollback()
+            raise

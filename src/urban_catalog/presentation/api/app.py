@@ -9,7 +9,7 @@ from urban_catalog.infrastructure.database.sql.core import (
     get_session,
     get_sessionmaker,
 )
-from urban_catalog.presentation.api.depends import get_session_stub
+from urban_catalog.presentation.api.db_depends import get_session_stub
 from urban_catalog.presentation.api.routes import router
 
 
