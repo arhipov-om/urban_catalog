@@ -25,7 +25,7 @@ class OrganisationCreate(BaseModel):
     activities: list[ActivityCreate]
 
 
-class OrganizationFilter(BaseModel):
+class OrganisationFilter(BaseModel):
     uuid: UUID | None = None
     name: str | None = None
     activity_value: str | None = None

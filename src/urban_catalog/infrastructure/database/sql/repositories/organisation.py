@@ -85,7 +85,7 @@ class SQLOrganisationRepository(OrganisationRepository):
         result = await self.session.execute(select(sub_activities.c.uid))
         return [row[0] for row in result.all()]
 
-    async def get_organizations(
+    async def get_organisations(
         self,
         uuid: UUID | None = None,
         name: str | None = None,
@@ -121,7 +121,7 @@ class SQLOrganisationRepository(OrganisationRepository):
         orgs = result.all()
         return [orm_to_domain(o) for o in orgs]
 
-    async def get_organizations_by_geo(
+    async def get_organisations_by_geo(
         self,
         center_lat: float,
         center_lon: float,

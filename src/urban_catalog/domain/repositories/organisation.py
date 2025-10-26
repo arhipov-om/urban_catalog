@@ -13,7 +13,7 @@ class OrganisationRepository(ABC):
         pass
 
     @abstractmethod
-    async def get_organizations(
+    async def get_organisations(
         self,
         uuid: UUID | None = None,
         name: str | None = None,
@@ -23,7 +23,7 @@ class OrganisationRepository(ABC):
         pass
 
     @abstractmethod
-    async def get_organizations_by_geo(
+    async def get_organisations_by_geo(
         self,
         center_lat: float,
         center_lon: float,

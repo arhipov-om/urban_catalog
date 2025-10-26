@@ -1,20 +1,15 @@
 from fastapi import APIRouter, Depends
-from sqlalchemy.ext.asyncio import AsyncSession
 from starlette import status
 
 from urban_catalog.application.services.organisation import OrganisationService
-from urban_catalog.infrastructure.database.sql.repositories.organisation import (
-    SQLOrganisationRepository,
-)
 from urban_catalog.presentation.api.db_depends import (
     get_organisation_service,
-    get_session_stub,
 )
 from urban_catalog.presentation.api.schemas.organisation import (
     GeoFilter,
     OrganisationCreate,
     OrganisationRead,
-    OrganizationFilter,
+    OrganisationFilter,
 )
 
 router = APIRouter(prefix="/organisations", tags=["organisations"])
@@ -36,15 +31,14 @@ async def add_organisation(
 
 @router.get("/")
 async def get_organisations(
-    filters: OrganizationFilter = Depends(),
-    session: AsyncSession = Depends(get_session_stub),
+    filters: OrganisationFilter = Depends(),
+    service: OrganisationService = Depends(get_organisation_service),
 ):
-    repo = SQLOrganisationRepository(session=session)
     if not any(
         [filters.uuid, filters.name, filters.activity_value, filters.building_uid]
     ):
         return []
-    return await repo.get_organizations(
+    return await service.get_organisations(
         uuid=filters.uuid,
         name=filters.name,
         activity_value=filters.activity_value,
@@ -53,17 +47,14 @@ async def get_organisations(
 
 
 @router.get("/geo", response_model=list[OrganisationRead])
-async def get_organizations_by_geo(
+async def get_organisations_by_geo(
     geo: GeoFilter = Depends(),
-    session: AsyncSession = Depends(get_session_stub),
+    service: OrganisationService = Depends(get_organisation_service),
 ):
-    repo = SQLOrganisationRepository(session=session)
-
-    return await repo.get_organizations_by_geo(
+    return await service.get_organisations_by_geo(
         center_lat=geo.center_lat,
         center_lon=geo.center_lon,
         width_m=geo.width_m,
         height_m=geo.height_m,
         radius_m=geo.radius_m,
     )
-

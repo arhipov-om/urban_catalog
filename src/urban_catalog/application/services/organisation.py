@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from urban_catalog.application.services.activity import ActivityService
 from urban_catalog.domain.entities.building import Building
 from urban_catalog.domain.entities.organisation import Organisation
@@ -36,3 +38,33 @@ class OrganisationService:
         org = await self.organisation_repository.create(new_organisation=org)
 
         return org.to_dict()
+
+    async def get_organisations(
+        self,
+        uuid: UUID | None = None,
+        name: str | None = None,
+        activity_value: str | None = None,
+        building_uid: UUID | None = None,
+    ) -> list[Organisation]:
+        return await self.organisation_repository.get_organisations(
+            uuid=uuid,
+            name=name,
+            activity_value=activity_value,
+            building_uid=building_uid,
+        )
+
+    async def get_organisations_by_geo(
+        self,
+        center_lat: float,
+        center_lon: float,
+        width_m: float | None,
+        height_m: float | None,
+        radius_m: float | None,
+    ) -> list[Organisation]:
+        return await self.organisation_repository.get_organisations_by_geo(
+            center_lat=center_lat,
+            center_lon=center_lon,
+            width_m=width_m,
+            height_m=height_m,
+            radius_m=radius_m,
+        )
