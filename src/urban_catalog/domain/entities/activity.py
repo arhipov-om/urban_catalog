@@ -9,10 +9,10 @@ from uuid import UUID
 class Activity:
     """Domain activity — классификация рода деятельности организаций"""
     uid: UUID
-    name: str
+    value: str
     parent_uid: UUID | None = None
-    parent: Activity | None = field(default=None, repr=False)
-    children: list[Activity] = field(default_factory=list, repr=False)
+    parent: Activity | None = field(default=None)
+    children: list[Activity] = field(default_factory=list)
 
     MAX_DEPTH = 3
 
@@ -43,9 +43,9 @@ class Activity:
         return ids
 
     @classmethod
-    def create(cls, name: str, parent_uid: UUID | None = None) -> Activity:
+    def create(cls, value: str, parent_uid: UUID | None = None, **kwargs) -> Activity:
         return cls(
             uid=uuid.uuid4(),
-            name=name,
+            value=value,
             parent_uid=parent_uid,
         )
