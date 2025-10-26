@@ -16,7 +16,8 @@ from urban_catalog.infrastructure.database.sql.models import (
     organisation_activities,
 )
 
-print(ActivityORM, BuildingORM, OrganisationORM, organisation_activities)
+PROTECT = (ActivityORM, BuildingORM, OrganisationORM, organisation_activities)
+
 config = context.config
 
 
@@ -30,11 +31,13 @@ config.set_main_option(
 
 target_metadata = Base.metadata
 
+
 def include_object(object, name, type_, reflected, compare_to):
     # Игнорируем системные таблицы PostGIS
     if type_ == "table" and name in {"spatial_ref_sys"}:
         return False
     return True
+
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
@@ -68,7 +71,11 @@ def run_migrations_offline() -> None:
 
 
 def do_run_migrations(connection: Connection) -> None:
-    context.configure(connection=connection, target_metadata=target_metadata, include_object=include_object,)
+    context.configure(
+        connection=connection,
+        target_metadata=target_metadata,
+        include_object=include_object,
+    )
 
     with context.begin_transaction():
         context.run_migrations()

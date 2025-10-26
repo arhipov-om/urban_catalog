@@ -1,8 +1,9 @@
+from environs import env
 from fastapi import HTTPException, Security
 from fastapi.security import APIKeyHeader
 from starlette import status
 
-API_KEY = "my_static_api_key"
+API_KEY = env.str("X_API_KEY", "my_static_api_key")
 API_KEY_NAME = "X-API-Key"
 
 api_key_header = APIKeyHeader(name=API_KEY_NAME, auto_error=False)

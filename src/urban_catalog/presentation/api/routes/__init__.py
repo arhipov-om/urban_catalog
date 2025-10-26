@@ -7,7 +7,7 @@ from .organisation import router as organisation_router
 router = APIRouter(
     prefix="/api",
     dependencies=[
-        # Depends(get_api_key),
+        Depends(get_api_key),
     ],
 )
 
