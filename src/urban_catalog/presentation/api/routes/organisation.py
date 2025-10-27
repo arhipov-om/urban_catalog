@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from starlette import status
 
+from urban_catalog.application.services.activity import ActivityError
 from urban_catalog.application.services.organisation import OrganisationService
 from urban_catalog.presentation.api.db_depends import (
     get_organisation_service,
@@ -8,8 +9,8 @@ from urban_catalog.presentation.api.db_depends import (
 from urban_catalog.presentation.api.schemas.organisation import (
     GeoFilter,
     OrganisationCreate,
-    OrganisationRead,
     OrganisationFilter,
+    OrganisationRead,
 )
 
 router = APIRouter(prefix="/organisations", tags=["organisations"])
@@ -25,8 +26,11 @@ async def add_organisation(
     service: OrganisationService = Depends(get_organisation_service),
 ):
     """Добавить новую организацию"""
-    saved = await service.create_new_organisation(new_organisation.model_dump())
-    return OrganisationRead(**saved)
+    try:
+        saved = await service.create_new_organisation(new_organisation.model_dump())
+        return OrganisationRead(**saved)
+    except ActivityError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
 
 @router.get("/")
